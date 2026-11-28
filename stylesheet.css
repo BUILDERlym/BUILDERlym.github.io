@@ -3,11 +3,59 @@
 :root {
   --text: #222;
   --muted: #666;
+  --soft: #444;
+  --sep: #999;
   --link: #1772d0;
   --link-hover: #f09228;
   --rule: #e6e6e6;
   --highlight: #fffbe0;
+  --callout-bg: #f1f7fe;
   --page-bg: #fff;
+  /* The logo PNGs have white backgrounds, so dark mode puts them on white cards. */
+  --logo-plate: transparent;
+  --logo-pad: 0;
+  --moon-display: block;
+  --sun-display: none;
+  color-scheme: light;
+}
+
+/* Dark theme: follows the system setting unless the toggle chose light, or forced by the toggle. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text: #e2e2e2;
+    --muted: #9b9b9b;
+    --soft: #c2c2c2;
+    --sep: #5c5c5c;
+    --link: #6aa6f8;
+    --link-hover: #f5a54a;
+    --rule: #333;
+    --highlight: #29261a;
+    --callout-bg: #19263a;
+    --page-bg: #171717;
+    --logo-plate: #fff;
+    --logo-pad: 4px 8px;
+    --moon-display: none;
+    --sun-display: block;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --text: #e2e2e2;
+  --muted: #9b9b9b;
+  --soft: #c2c2c2;
+  --sep: #5c5c5c;
+  --link: #6aa6f8;
+  --link-hover: #f5a54a;
+  --rule: #333;
+  --highlight: #29261a;
+  --callout-bg: #19263a;
+  --page-bg: #171717;
+  --logo-plate: #fff;
+  --logo-pad: 4px 8px;
+  --moon-display: none;
+  --sun-display: block;
+  color-scheme: dark;
 }
 
 * {
@@ -42,6 +90,7 @@ strong {
 }
 
 .page {
+  position: relative;
   max-width: 860px;
   margin: 0 auto;
   padding: 24px 20px 40px;
@@ -80,7 +129,7 @@ strong {
 }
 
 .links .sep {
-  color: #999;
+  color: var(--sep);
   margin: 0 6px;
 }
 
@@ -116,7 +165,7 @@ h2 {
 .callout {
   margin: 24px 0 0;
   padding: 10px 14px;
-  background: #f1f7fe;
+  background: var(--callout-bg);
   border-left: 3px solid var(--link);
   border-radius: 4px;
 }
@@ -200,7 +249,7 @@ h2 {
 
 .paper .summary {
   margin-top: 6px;
-  color: #444;
+  color: var(--soft);
 }
 
 /* ---------- Experience / Education ---------- */
@@ -218,6 +267,9 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: var(--logo-pad);
+  background: var(--logo-plate);
+  border-radius: 6px;
 }
 
 .entry .logo img {
@@ -241,7 +293,7 @@ h2 {
 
 .entry .detail {
   display: block;
-  color: #444;
+  color: var(--soft);
 }
 
 .plain-list {
@@ -251,6 +303,45 @@ h2 {
 
 .plain-list li {
   padding: 2px 0;
+}
+
+/* ---------- Theme toggle ---------- */
+
+.theme-toggle {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--link-hover);
+  border-color: var(--link-hover);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Show the moon in light mode and the sun in dark mode. */
+.theme-toggle .icon-moon {
+  display: var(--moon-display);
+}
+
+.theme-toggle .icon-sun {
+  display: var(--sun-display);
 }
 
 /* ---------- Visitor map ---------- */
